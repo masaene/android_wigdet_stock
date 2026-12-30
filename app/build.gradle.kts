@@ -16,6 +16,19 @@ android {
         versionName = "0.1.0"
     }
 
+    // 固定の署名鍵。環境変数がなければ、その環境のデバッグ鍵で署名する。
+    val keystorePath = System.getenv("SIGNING_KEYSTORE_FILE")
+    if (!keystorePath.isNullOrEmpty()) {
+        val password = System.getenv("SIGNING_STORE_PASSWORD")
+        signingConfigs.getByName("debug") {
+            storeFile = file(keystorePath)
+            storeType = "PKCS12"
+            storePassword = password
+            keyAlias = "haitou-memo"
+            keyPassword = password
+        }
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
