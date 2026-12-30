@@ -1,0 +1,8 @@
+<resources>
+    <string name="app_name">配当メモ</string>
+    <string name="widget_label">配当金</string>
+    <string name="widget_description">1株当たりの年間配当金を表示します</string>
+    <string name="widget_label_forecast">%1$s</string>
+    <string name="widget_label_sample">【サンプル】%1$s</string>
+    <string name="widget_empty">未取得</string>
+</resources>
